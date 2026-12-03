@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1000 Days of Wonder · App & Comunidad Bilingüe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-pastel: #E6F0F7;
+    --blue-deep: #4A7696;
+    --blue-dark: #2F526B;
+    --pink-pastel: #F9E8EC;
+    --cream-pastel: #FAF6F0;
+    --mint-pastel: #E7F2EC;
+    --mint-deep: #3B7358;
+    --lavender-pastel: #EFEAF6;
+    --butter-pastel: #FDF6E2;
+    --amber-deep: #9A6B19;
+    --text-dark: #283038;
+    --text-muted: #586572;
+    --border-soft: rgba(74, 118, 150, 0.16);
+    --white: #FFFFFF;
+    --shadow-sm: 0 4px 16px rgba(40, 48, 56, 0.05);
+    --shadow-md: 0 12px 32px rgba(40, 48, 56, 0.08);
+    --shadow-lg: 0 20px 44px rgba(40, 48, 56, 0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    color: var(--text-dark);
+    background-color: var(--white);
+    line-height: 1.75;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, .serif {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    color: var(--text-dark);
+    line-height: 1.28;
+  }
+
+  /* Top App Bar */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-soft);
+    padding: 14px 24px;
+  }
+  .nav-container {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+  }
+  .brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--blue-deep);
+    display: inline-block;
+  }
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 700;
+    font-size: 0.93rem;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--blue-deep); }
+  .lang-switch {
+    display: inline-flex;
+    background: var(--blue-pastel);
+    border-radius: 999px;
+    padding: 3px;
+    border: 1px solid var(--border-soft);
+  }
+  .lang-btn {
+    border: none;
+    background: transparent;
+    padding: 4px 13px;
+    border-radius: 999px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.82rem;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: all 0.2s;
+  }
+  .lang-btn.active {
+    background: var(--blue-deep);
+    color: var(--white);
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, var(--blue-pastel) 0%, var(--cream-pastel) 60%, var(--pink-pastel) 100%);
+    padding: 68px 24px;
+  }
+  .hero-grid {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 44px;
+    align-items: center;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--white);
+    color: var(--blue-deep);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .hero h1 {
+    font-size: 2.75rem;
+    margin-bottom: 16px;
+  }
+  .hero p {
+    font-size: 1.08rem;
+    color: var(--text-muted);
+    margin-bottom: 26px;
+  }
+  .cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .btn-primary, .btn-secondary, .btn-unlock {
+    padding: 13px 26px;
+    border-radius: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.95rem;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+  }
+  .btn-primary {
+    background: var(--blue-deep);
+    color: var(--white);
+    border: none;
+    box-shadow: 0 6px 18px rgba(74, 118, 150, 0.28);
+  }
+  .btn-primary:hover { background: var(--blue-dark); transform: translateY(-1px); }
+  .btn-secondary {
+    background: var(--white);
+    color: var(--text-dark);
+    border: 1px solid var(--border-soft);
+  }
+  .btn-secondary:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+  .btn-unlock {
+    background: #D99B26;
+    color: var(--white);
+    border: none;
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+  .btn-unlock:hover { background: #B8801A; }
+
+  .hero-photo-frame {
+    background: var(--white);
+    padding: 14px;
+    border-radius: 24px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+  }
+  .hero-photo-frame img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    border-radius: 16px;
+    display: block;
+  }
+  .hero-fallback {
+    height: 360px;
+    border-radius: 16px;
+    background: linear-gradient(160deg, var(--pink-pastel), var(--lavender-pastel));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 28px;
+  }
+  .floating-pill {
+    position: absolute;
+    bottom: -16px;
+    left: 24px;
+    right: 24px;
+    background: var(--white);
+    border-radius: 14px;
+    padding: 12px 18px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.88rem;
+    border: 1px solid var(--border-soft);
+  }
+
+  /* Sections */
+  section { padding: 72px 24px; }
+  .container { max-width: 1080px; margin: 0 auto; }
+  .section-title { font-size: 2.15rem; text-align: center; margin-bottom: 12px; }
+  .section-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    max-width: 700px;
+    margin: 0 auto 38px;
+    font-size: 1.04rem;
+  }
+
+  /* INTERACTIVE APP EXPERIENCE (FREEMIUM STAGE SELECTOR) */
+  .app-section {
+    background: var(--cream-pastel);
+    border-top: 1px solid var(--border-soft);
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .app-shell {
+    background: var(--white);
+    border-radius: 24px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border-soft);
+    overflow: hidden;
+  }
+  .app-topbar {
+    background: var(--blue-pastel);
+    padding: 20px 28px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .app-topbar-title {
+    font-weight: 800;
+    color: var(--blue-dark);
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .stage-pills {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 16px 24px;
+    background: #F8FAFC;
+    border-bottom: 1px solid var(--border-soft);
+    scrollbar-width: thin;
+  }
+  .stage-pill {
+    flex: 0 0 auto;
+    border: 1px solid var(--border-soft);
+    background: var(--white);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.86rem;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: all 0.2s;
+  }
+  .stage-pill:hover { border-color: var(--blue-deep); color: var(--text-dark); }
+  .stage-pill.active {
+    background: var(--blue-deep);
+    color: var(--white);
+    border-color: var(--blue-deep);
+    box-shadow: 0 4px 12px rgba(74, 118, 150, 0.25);
+  }
+
+  .app-stage-header {
+    padding: 28px 32px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+  }
+  .app-stage-header h3 { font-size: 1.65rem; margin-top: 4px; }
+  .app-stage-focus { color: var(--text-muted); font-size: 0.98rem; max-width: 720px; margin-top: 6px; }
+
+  .cards-deck {
+    padding: 20px 32px 36px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 20px;
+  }
+
+  /* Free Strategy Card */
+  .strategy-card {
+    border-radius: 18px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s;
+  }
+  .strategy-card:hover { transform: translateY(-2px); }
+  .card-free {
+    background: var(--mint-pastel);
+    border: 1px solid rgba(59, 115, 88, 0.2);
+  }
+  .card-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+    width: fit-content;
+  }
+  .tag-free { background: var(--white); color: var(--mint-deep); }
+  .tag-pro { background: var(--white); color: var(--amber-deep); }
+
+  .strategy-card h4 { font-size: 1.2rem; margin-bottom: 10px; }
+  .strategy-step {
+    font-size: 0.94rem;
+    color: var(--text-dark);
+    margin-bottom: 14px;
+  }
+  .science-note {
+    background: rgba(255, 255, 255, 0.78);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+
+  /* Locked Premium Card */
+  .card-locked {
+    background: var(--butter-pastel);
+    border: 1px dashed rgba(154, 107, 25, 0.4);
+    position: relative;
+  }
+  .blurred-preview {
+    filter: blur(4px);
+    user-select: none;
+    opacity: 0.65;
+    font-size: 0.9rem;
+    margin: 8px 0 14px;
+  }
+  .lock-overlay-box {
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    border: 1px solid rgba(154, 107, 25, 0.2);
+  }
+  .lock-overlay-box p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  /* Welcome Letter */
+  .letter-card {
+    background-color: var(--white);
+    border-radius: 20px;
+    padding: 46px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-soft);
+    max-width: 880px;
+    margin: 0 auto;
+  }
+  .letter-date { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px; font-style: italic; }
+  .letter-card p { margin-bottom: 16px; font-size: 1.02rem; }
+  .letter-signature { margin-top: 26px; font-family: 'Playfair Display', serif; font-size: 1.18rem; font-weight: 600; }
+
+  /* Mission, Vision, Values */
+  .mv-section { background-color: var(--pink-pastel); }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+  .card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: var(--shadow-sm);
+  }
+  .card h3 { font-size: 1.45rem; margin-bottom: 12px; color: var(--blue-deep); }
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .value-item {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 24px;
+    border-top: 4px solid var(--blue-deep);
+    box-shadow: var(--shadow-sm);
+  }
+  .value-item h4 { font-size: 1.15rem; margin-bottom: 8px; }
+
+  /* Services & Certificate */
+  .services-section { background-color: var(--lavender-pastel); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+  .service-card {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--shadow-sm);
+  }
+  .service-card.featured {
+    border: 2px solid var(--blue-deep);
+    background: var(--butter-pastel);
+    box-shadow: var(--shadow-md);
+  }
+  .service-card ul { margin: 16px 0 26px 18px; font-size: 0.95rem; }
+  .service-card li { margin-bottom: 9px; }
+
+  .cert-preview {
+    background: var(--white);
+    border: 2px solid #D6CBB8;
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    box-shadow: var(--shadow-md);
+  }
+  .cert-preview h3 { font-size: 1.65rem; margin: 10px 0 16px; }
+
+  /* Executive Contact Card */
+  .contact-section { background-color: var(--cream-pastel); }
+  .biz-card {
+    max-width: 860px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border-soft);
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    gap: 34px;
+    align-items: center;
+  }
+  .avatar-wrap {
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 5px solid var(--blue-pastel);
+    margin: 0 auto;
+    box-shadow: var(--shadow-sm);
+    background: var(--blue-pastel);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .avatar-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+  .avatar-initials {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--blue-deep);
+  }
+  .biz-role { color: var(--blue-deep); font-weight: 800; font-size: 0.96rem; margin-bottom: 10px; }
+  .biz-bio { color: var(--text-muted); font-size: 0.96rem; margin-bottom: 22px; }
+  .biz-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  /* Modal for Membership Inquiry */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(40, 48, 56, 0.55);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--white);
+    border-radius: 22px;
+    max-width: 500px;
+    width: 100%;
+    padding: 34px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+  }
+  .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-muted);
+  }
+  .modal-box input, .modal-box select {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border-soft);
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    margin-top: 6px;
+    margin-bottom: 14px;
+  }
+
+  footer {
+    background-color: var(--blue-pastel);
+    padding: 40px 24px;
+    text-align: center;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+
+  .en { display: none; }
+  body.lang-en .es { display: none; }
+  body.lang-en .en { display: block; }
+  body.lang-en span.en { display: inline; }
+  body.lang-es span.es { display: inline; }
+
+  @media (max-width: 820px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2.15rem; }
+    .letter-card { padding: 28px 22px; }
+    .biz-card { grid-template-columns: 1fr; text-align: center; padding: 30px 22px; }
+    .biz-actions { justify-content: center; }
+    .floating-pill { position: static; margin-top: 12px; }
+  }
+</style>
+</head>
+<body class="lang-es">
+
+  <!-- TOP NAVIGATION -->
+  <header>
+    <div class="nav-container">
+      <a href="#inicio" class="brand"><span class="brand-dot"></span> 1000 Days of Wonder</a>
+      <nav class="nav-links">
+        <a href="#app-demo"><span class="es">Probar la App</span><span class="en">Try the App</span></a>
+        <a href="#bienvenida"><span class="es">Bienvenida</span><span class="en">Welcome</span></a>
+        <a href="#nosotros"><span class="es">Misión y Visión</span><span class="en">Mission & Vision</span></a>
+        <a href="#servicios"><span class="es">Membresía y Certificado</span><span class="en">Membership & Certificate</span></a>
+        <a href="#contacto"><span class="es">Contacto</span><span class="en">Contact</span></a>
+        <div class="lang-switch">
+          <button type="button" class="lang-btn active" id="btn-es" onclick="setLang('es')">ES</button>
+          <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="inicio" class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="badge es">Programa Educativo Bilingüe · Gestación a 24 Meses</span>
+        <span class="badge en">Bilingual Educational Program · Pregnancy to 24 Months</span>
+        <h1 class="es">Ciencia con ternura para los primeros 1,000 días de vida</h1>
+        <h1 class="en">Science with tenderness for the first 1,000 days of life</h1>
+        <p class="es">Explora gratis nuestras micro-estrategias cotidianas de <strong>3 minutos (Regla 3x1)</strong> diseñadas para transformar cada rutina con tu bebé en apego positivo, lenguaje bilingüe y desarrollo cerebral, sin culpas.</p>
+        <p class="en">Explore our everyday <strong>3-minute micro-strategies (3x1 Rule)</strong> for free—designed to turn every daily routine with your baby into positive attachment, bilingual language, and brain development, guilt-free.</p>
+        <div class="cta-group">
+          <a href="#app-demo" class="btn-primary"><span class="es">Probar Estrategias Gratis Ahora</span><span class="en">Try Free Strategies Now</span></a>
+          <a href="#contacto" class="btn-secondary"><span class="es">Conectar con Maricarmen</span><span class="en">Connect with Maricarmen</span></a>
+        </div>
+      </div>
+      <div class="hero-photo-frame">
+        <img src="portada.jpg" alt="Madre y bebé en conexión afectiva" onerror="this.style.display='none'; document.getElementById('hero-fallback').style.display='flex';">
+        <div id="hero-fallback" class="hero-fallback" style="display:none;">
+          <div class="serif" style="font-size:3rem; font-weight:700; color:var(--blue-deep);">1,000</div>
+          <p class="serif" style="font-size:1.3rem; margin-top:6px;">Days of Wonder</p>
+        </div>
+        <div class="floating-pill">
+          <span><strong class="es">Regla 3x1:</strong><strong class="en">3x1 Rule:</strong> <span class="es">3 min al día · 11 Etapas</span><span class="en">3 min/day · 11 Stages</span></span>
+          <span style="color:var(--mint-deep); font-weight:800;"><span class="es">33 Tarjetas Gratis</span><span class="en">33 Free Cards</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE FREEMIUM APP DEMO -->
+  <section id="app-demo" class="app-section">
+    <div class="container">
+      <h2 class="section-title es">Explora el Programa · Elige la Etapa de tu Bebé</h2>
+      <h2 class="section-title en">Explore the Program · Select Your Baby's Stage</h2>
+      <p class="section-subtitle es">Selecciona tu etapa actual para practicar hoy mismo las <strong>tarjetas de Muestra Gratuita</strong> y descubre cómo funciona el acceso completo a las 66 micro-estrategias.</p>
+      <p class="section-subtitle en">Select your current stage to practice today's <strong>Free Sample cards</strong> and see how full access to all 66 micro-strategies works.</p>
+
+      <div class="app-shell">
+        <div class="app-topbar">
+          <div class="app-topbar-title">
+            <span>✨</span>
+            <span class="es">Guía Interactiva 1000 Days of Wonder (Vista Previa Freemium)</span>
+            <span class="en">1000 Days of Wonder Interactive Guide (Freemium Preview)</span>
+          </div>
+          <div style="font-size:0.86rem; font-weight:700; color:var(--text-muted);">
+            <span class="es">Desliza para elegir entre las 11 etapas →</span>
+            <span class="en">Scroll to pick among all 11 stages →</span>
+          </div>
+        </div>
+
+        <div class="stage-pills" id="stage-pills"></div>
+        <div id="active-stage-view"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARTA DE BIENVENIDA -->
+  <section id="bienvenida">
+    <div class="container">
+      <h2 class="section-title es">Carta de Bienvenida</h2>
+      <h2 class="section-title en">Welcome Letter</h2>
+      <div class="letter-card">
+        <div class="es">
+          <div class="letter-date">Diciembre de 2026</div>
+          <p><strong>Querida mamá, bienvenida a 1000 Days of Wonder.</strong></p>
+          <p>Soy Maricarmen, una maestra profundamente enamorada de enseñar y de acompañar procesos humanos. A lo largo de mi trayectoria en las aulas y en la formación educativa, he visto cómo nacen los grandes aprendizajes, pero estoy convencida de que no existe una labor más trascendente, hermosa y desafiante que la mayor empresa de una madre: formar a otro ser humano.</p>
+          <p>Sé que hoy transitas una etapa extraordinaria, llena de ilusión y amor, ya sea que estés sintiendo los primeros latidos de tu bebé dentro de ti durante el embarazo o abrazándolo en sus primeros meses de vida. Pero también sé que, sin importar cómo sea tu ritmo de vida o tu rutina diaria, el deseo profundo de dar lo mejor a tu hijo convive con mil responsabilidades y, a veces, con esa pregunta silenciosa sobre cómo aprovechar mejor cada momento juntos. Quiero decirte desde el corazón que no necesitas horas interminables ni fórmulas perfectas para empezar a tejer un vínculo profundo y seguro con tu hijo. La ciencia del desarrollo infantil nos recuerda que los primeros 1,000 días de vida —desde la gestación hasta los dos años— son una ventana irrepetible donde el cerebro y el corazón de tu bebé se nutren desde el vientre y florecen a través de pequeñas interacciones cotidianas llenas de presencia, calma y ternura.</p>
+          <p>Por eso nace esta comunidad: para acompañarte desde ese primer encuentro prenatal en el que le hablas o acaricias tu vientre, hasta cada rutina de sus primeros dos años —el cambio de pañal, la hora de comer, el baño, un abrazo antes de salir—, convirtiéndolas en micro-momentos de conexión real y apego positivo, sin sumar cargas ni culpas a tu día.</p>
+          <p>Pongo en tus manos todo mi amor, mi alegría, mi entusiasmo, mi experiencia docente y el respaldo de la investigación educativa para acompañarte a dar lo mejor de ti en este camino de la maternidad. Aquí no vienes a recibir lecciones rígidas, sino a encontrar una gran familia donde vamos caminando juntas y creciendo juntas, paso a paso, celebrando cada pequeño logro y sosteniéndonos en los días difíciles.</p>
+          <p>Toma mi mano, respira hondo y confía plenamente en tu capacidad para guiar esta vida que comienza. Te invito a caminar juntas y por una senda segura.</p>
+          <div class="letter-signature">Con todo mi cariño y entusiasmo,<br>Maricarmen · Fundadora de 1000 Days of Wonder</div>
+        </div>
+
+        <div class="en">
+          <div class="letter-date">December 2026</div>
+          <p><strong>Dear Mom, welcome to 1000 Days of Wonder.</strong></p>
+          <p>I am Maricarmen, a teacher deeply in love with teaching and guiding human growth. Throughout my career in classrooms and educational training, I have witnessed how great learning is born, yet I am convinced there is no more transcendent, beautiful, and challenging endeavor than a mother's greatest undertaking: raising and shaping another human being.</p>
+          <p>I know you are walking through an extraordinary season filled with hope and love—whether you are feeling your baby's first heartbeats within you during pregnancy or holding them in your arms during these early months of life. Yet I also know that, regardless of your daily pace or routine, your deep desire to give your child the very best goes hand in hand with countless responsibilities—and sometimes with that quiet question of how to make the most of every moment together. I want to tell you from the bottom of my heart that you do not need endless hours or rigid formulas to begin weaving a deep, secure bond with your child. Early childhood science reminds us that the first 1,000 days of life—from pregnancy through age two—are an unrepeatable window in which your baby's brain and heart are nourished from the womb and blossom through small, everyday interactions filled with presence, calm, and tenderness.</p>
+          <p>That is why this community was born: to walk alongside you from that very first prenatal encounter when you speak to or gently caress your belly, through every daily routine of their first two years—diaper changes, feeding times, bath time, a warm hug before heading out—turning them into micro-moments of genuine connection and positive attachment, without adding pressure or guilt to your day.</p>
+          <p>I place in your hands all my love, my joy, my enthusiasm, my teaching experience, and the backing of educational research to help you bring forth your very best on this journey of motherhood. Here, you do not come to receive rigid lessons, but to find a big family where we walk together and grow together, step by step, celebrating every small milestone and holding one another up on the hard days.</p>
+          <p>Take my hand, take a deep breath, and trust wholeheartedly in your capacity to guide this new life. I invite you to walk together along a safe, loving path.</p>
+          <div class="letter-signature">With all my love and enthusiasm,<br>Maricarmen · Founder of 1000 Days of Wonder</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISIÓN, VISIÓN Y VALORES -->
+  <section id="nosotros" class="mv-section">
+    <div class="container">
+      <h2 class="section-title es">Misión, Visión y Valores Fundamentales</h2>
+      <h2 class="section-title en">Mission, Vision & Core Values</h2>
+      <p class="section-subtitle es">Nuestro compromiso educativo y humano con cada familia.</p>
+      <p class="section-subtitle en">Our educational and human commitment to every family.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="es">Misión</h3>
+          <h3 class="en">Mission</h3>
+          <p class="es">Acompañar con amor, entusiasmo y respaldo científico a todas las madres comprometidas con una crianza consciente y afectiva —adaptándonos al ritmo real de su vida diaria— desde la gestación hasta los dos años de vida de sus hijos, transformando sus rutinas cotidianas en micro-momentos de apego positivo y estimulación temprana mediante estrategias prácticas de tres minutos, libres de culpa y diseñadas para desplegar el máximo potencial humano de cada bebé desde el hogar.</p>
+          <p class="en">To guide all mothers committed to conscious, loving parenting—adapting seamlessly to the real pace of their daily lives—with warmth, enthusiasm, and scientific backing from pregnancy through their child's second year, transforming everyday routines into three-minute micro-moments of positive attachment and early stimulation, guilt-free and designed to unlock every baby's fullest human potential right from home.</p>
+        </div>
+
+        <div class="card">
+          <h3 class="es">Visión</h3>
+          <h3 class="en">Vision</h3>
+          <p class="es">Consolidarnos como la comunidad educativa bilingüe de referencia para la crianza consciente y receptiva en la primera infancia, impulsando una generación de familias que construyen vínculos seguros, regulación emocional y curiosidad intelectual desde los primeros 1,000 días, a través de modelos psicoeducativos accesibles, humanos y sostenibles en la vida cotidiana.</p>
+          <p class="en">To become the leading bilingual educational community for conscious, responsive early parenting, empowering a generation of families to build secure bonds, emotional regulation, and intellectual curiosity during the first 1,000 days through accessible, compassionate, and sustainable everyday psychoeducational models.</p>
+        </div>
+      </div>
+
+      <div class="values-grid">
+        <div class="value-item">
+          <h4 class="es">Presencia sobre perfección</h4>
+          <h4 class="en">Presence over perfection</h4>
+          <p class="es">Creemos en el poder transformador de tres minutos de atención plena anclados a las rutinas reales de cada familia.</p>
+          <p class="en">We believe in the transformative power of three minutes of mindful attention anchored to each family's real daily routines.</p>
+        </div>
+        <div class="value-item">
+          <h4 class="es">Ciencia con ternura</h4>
+          <h4 class="en">Science with tenderness</h4>
+          <p class="es">Traducimos la evidencia del neurodesarrollo y el cuidado cariñoso en acciones cotidianas sencillas, cálidas y aplicables.</p>
+          <p class="en">We translate neurodevelopmental evidence and nurturing care into simple, warm, and actionable everyday practices.</p>
+        </div>
+        <div class="value-item">
+          <h4 class="es">Cero culpa materna</h4>
+          <h4 class="en">Zero maternal guilt</h4>
+          <p class="es">Acompañamos sin juzgar, fortaleciendo la confianza, la alegría y la intuición de cada mamá en su propia empresa de formar a un ser humano.</p>
+          <p class="en">We walk alongside mothers without judgment, strengthening their confidence, joy, and intuition in their great endeavor of raising a human being.</p>
+        </div>
+        <div class="value-item">
+          <h4 class="es">Comunidad que sostiene</h4>
+          <h4 class="en">A supportive community</h4>
+          <p class="es">Caminamos y crecemos juntas, creando redes de apoyo empáticas entre madres y guía educativa experta.</p>
+          <p class="en">We walk and grow together, weaving empathetic support networks among mothers with expert educational guidance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS Y CERTIFICADO -->
+  <section id="servicios" class="services-section">
+    <div class="container">
+      <h2 class="section-title es">Membresías, Servicios y Certificado Oficial</h2>
+      <h2 class="section-title en">Memberships, Services & Official Certificate</h2>
+      <p class="section-subtitle es">Comienza gratis hoy y da el siguiente paso cuando estés lista para vivir la experiencia completa.</p>
+      <p class="section-subtitle en">Start for free today and take the next step whenever you're ready for the complete experience.</p>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div>
+            <span class="card-tag tag-free es">Plan Explorador · Gratis</span>
+            <span class="card-tag tag-free en">Explorer Plan · Free</span>
+            <h3 class="es">Muestra Gratuita</h3>
+            <h3 class="en">Free Sample</h3>
+            <ul>
+              <li class="es">33 micro-estrategias bilingües abiertas (3 por cada etapa).</li>
+              <li class="en">33 open bilingual micro-strategies (3 per developmental stage).</li>
+              <li class="es">Guía práctica de 3 minutos integrada a tus rutinas diarias.</li>
+              <li class="en">Practical 3-minute guide woven into your daily routines.</li>
+              <li class="es">Fundamento neurocientífico claro en cada tarjeta.</li>
+              <li class="en">Clear neuroscientific rationale on every card.</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-secondary" onclick="openModal('Muestra Gratuita')"><span class="es">Recibir Guía Gratuita</span><span class="en">Get Free Guide</span></button>
+        </div>
+
+        <div class="service-card featured">
+          <div>
+            <span class="card-tag tag-pro es">Más Elegido · Acceso Total</span>
+            <span class="card-tag tag-pro en">Most Popular · Full Access</span>
+            <h3 class="es">Membresía 1000 Days of Wonder</h3>
+            <h3 class="en">1000 Days of Wonder Membership</h3>
+            <ul>
+              <li class="es">Desbloqueo completo de las <strong>11 etapas y 66 tarjetas bilingües (ES/EN)</strong>.</li>
+              <li class="en">Full unlock of all <strong>11 stages and 66 bilingual cards (ES/EN)</strong>.</li>
+              <li class="es">Tips opcionales de profundización y acompañamiento comunitario.</li>
+              <li class="en">Optional enrichment tips and supportive community guidance.</li>
+              <li class="es"><strong>Certificado oficial personalizado</strong> al culminar los primeros 1,000 días.</li>
+              <li class="en"><strong>Personalized official Certificate</strong> upon completing the first 1,000 days.</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-primary" onclick="openModal('Membresía Completa 1000 Days of Wonder')"><span class="es">Desbloquear Programa Completo</span><span class="en">Unlock Full Program</span></button>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <span class="card-tag tag-free es">Acompañamiento 1:1 y Aliados</span>
+            <span class="card-tag tag-free en">1:1 & Partner Guidance</span>
+            <h3 class="es">Asesoría Educativa Familiar</h3>
+            <h3 class="en">Family Educational Guidance</h3>
+            <ul>
+              <li class="es">Sesiones personalizadas con Maricarmen para adaptar la Regla 3x1 a tu hogar.</li>
+              <li class="en">Personalized sessions with Maricarmen to tailor the 3x1 Rule to your home.</li>
+              <li class="es">Diseño de rutinas bilingües y apego positivo sin culpa.</li>
+              <li class="en">Bilingual routine design and guilt-free positive attachment.</li>
+              <li class="es">Charlas y talleres para grupos de madres y consultorios aliados.</li>
+              <li class="en">Talks and workshops for mothers' groups and partner clinics.</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-secondary" onclick="openModal('Asesoría Educativa Familiar 1:1')"><span class="es">Agendar Conversación</span><span class="en">Schedule a Conversation</span></button>
+        </div>
+      </div>
+
+      <div class="cert-preview">
+        <span class="badge es">Reconocimiento Oficial al Culminar el Programa</span>
+        <span class="badge en">Official Recognition Upon Program Completion</span>
+        <h3 class="es">Certificado de Desarrollo Integral, Presencia y Florecimiento</h3>
+        <h3 class="en">Certificate of Holistic Development, Presence & Flourishing</h3>
+        <p class="es"><em>"Otorgado con profunda alegría a [Nombre de Mamá / Mamá y Papá] y a su pequeño tesoro [Nombre del Bebé], por haber nutrido, día a día durante sus primeros 1,000 días de vida, su mente, su lenguaje y su corazón a través de tu voz, tu mirada y tu tiempo presente. Florecemos juntos... sigamos caminando."</em></p>
+        <p class="en"><em>"Presented with deep joy to [Mom's Name / Mom & Dad] and their little wonder [Baby's Name], for nurturing, day by day across their first 1,000 days of life, their mind, language, and heart through your voice, your gaze, and your undivided presence. We flourish together... let's keep walking."</em></p>
+        <p style="margin-top:16px; font-weight:800;">Maricarmen · Fundadora · 1000 Days of Wonder</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TARJETA DE CONTACTO EJECUTIVA -->
+  <section id="contacto" class="contact-section">
+    <div class="container">
+      <h2 class="section-title es">Tarjeta de Contacto</h2>
+      <h2 class="section-title en">Contact Card</h2>
+      <p class="section-subtitle es">Guarda mi contacto en tu teléfono o escríbeme directamente para recibir información.</p>
+      <p class="section-subtitle en">Save my contact to your phone or write to me directly for more information.</p>
+
+      <div class="biz-card">
+        <div class="avatar-wrap">
+          <img src="maricarmen.jpg" alt="Maricarmen - Fundadora de 1000 Days of Wonder" onerror="this.style.display='none'; document.getElementById('avatar-fallback').style.display='block';">
+          <span id="avatar-fallback" class="avatar-initials" style="display:none;">M</span>
+        </div>
+        <div>
+          <h3 style="font-size:1.75rem; margin-bottom:4px;">Maricarmen</h3>
+          <div class="biz-role es">Fundadora y Directora Académica · 1000 Days of Wonder</div>
+          <div class="biz-role en">Founder & Academic Director · 1000 Days of Wonder</div>
+          <p class="biz-bio es">Educadora bilingüe con 26 años de trayectoria, Licenciada en Derecho, Maestra en Tecnología Educativa y Aprendizaje Digital, y especialista en Dirección de Centros Educativos (Universidad Panamericana). Certificada Apple Teacher y formada en el marco del Bachillerato Internacional (IB).</p>
+          <p class="biz-bio en">Bilingual educator with 26 years of experience, holding a Law degree, a Master's in Educational Technology & Digital Learning, and specializing in Educational Leadership (Universidad Panamericana). Certified Apple Teacher and IB-trained educator.</p>
+          <div class="biz-actions">
+            <button type="button" class="btn-primary" onclick="openModal('Información General')"><span class="es">Solicitar Información</span><span class="en">Request Information</span></button>
+            <button type="button" class="btn-secondary" onclick="downloadVCard()"><span class="es">Guardar Contacto (.vcf)</span><span class="en">Save Contact (.vcf)</span></button>
+            <a href="mailto:maricarmen.mariabonita@gmail.com?subject=1000%20Days%20of%20Wonder" class="btn-secondary">maricarmen.mariabonita@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL DE SOLICITUD -->
+  <div class="modal-backdrop" id="inquiry-modal">
+    <div class="modal-box">
+      <button type="button" class="modal-close" onclick="closeModal()">×</button>
+      <h3 style="font-size:1.5rem; margin-bottom:8px;" class="es">Conecta con 1000 Days of Wonder</h3>
+      <h3 style="font-size:1.5rem; margin-bottom:8px;" class="en">Connect with 1000 Days of Wonder</h3>
+      <p style="font-size:0.93rem; color:var(--text-muted); margin-bottom:16px;" class="es">Completa tus datos y se abrirá tu correo listo para enviarme tu solicitud directamente.</p>
+      <p style="font-size:0.93rem; color:var(--text-muted); margin-bottom:16px;" class="en">Fill in your details to open an email pre-addressed to me with your inquiry.</p>
+      <form onsubmit="sendInquiry(event)">
+        <label style="font-weight:700; font-size:0.88rem;"><span class="es">Tu nombre</span><span class="en">Your name</span></label>
+        <input type="text" id="inq-name" required placeholder="Ej. Sofía Ramírez">
+        <label style="font-weight:700; font-size:0.88rem;"><span class="es">Etapa de tu bebé</span><span class="en">Your baby's stage</span></label>
+        <select id="inq-stage">
+          <option value="Gestación (Trimestres 1-3)">Gestación / Pregnancy (Trimestres 1–3)</option>
+          <option value="0 a 6 meses">0 a 6 meses / 0–6 months</option>
+          <option value="7 a 12 meses">7 a 12 meses / 7–12 months</option>
+          <option value="13 a 24 meses">13 a 24 meses / 13–24 months</option>
+          <option value="Consultorio / Alianza">Consultorio médico o institución aliada / Clinic partner</option>
+        </select>
+        <label style="font-weight:700; font-size:0.88rem;"><span class="es">Modalidad de interés</span><span class="en">Program interest</span></label>
+        <input type="text" id="inq-plan" readonly>
+        <button type="submit" class="btn-primary" style="width:100%; margin-top:6px;"><span class="es">Enviar Solicitud por Correo</span><span class="en">Send Email Inquiry</span></button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>1000 Days of Wonder</strong> · Maricarmen</p>
+    <p class="es">Basado en evidencia de neurociencia cognitiva y del desarrollo, apego seguro y psicología positiva.</p>
+    <p class="en">Grounded in cognitive & developmental neuroscience, secure attachment, and positive psychology.</p>
+  </footer>
+
+  <script>
+    const appStages = [
+      {
+        id: 1,
+        pillEs: 'Etapa 1 · Sem 1–13', pillEn: 'Stage 1 · Wk 1–13',
+        titleEs: 'Etapa 1 · Primer Trimestre de Gestación (Semanas 1 a 13)',
+        titleEn: 'Stage 1 · First Trimester of Pregnancy (Weeks 1 to 13)',
+        focusEs: 'Regulación del sistema nervioso materno, reducción del cortisol y primer vínculo consciente.',
+        focusEn: 'Maternal nervous system regulation, cortisol reduction, and first mindful bonding.',
+        freeCards: [
+          {
+            code: 'Tarjeta 1.1 · Muestra Gratuita',
+            titleEs: 'Ancla Respiratoria de 3 Minutos',
+            titleEn: '3-Minute Breathing Anchor',
+            actionEs: 'Coloca ambas manos sobre tu vientre al despertar. Inhala en 4 tiempos y exhala suave en 6 tiempos, enviando calma y seguridad a tu bebé.',
+            actionEn: 'Place both hands on your belly upon waking. Inhale for 4 counts and exhale gently for 6 counts, sending calm and safety to your baby.',
+            sciEs: 'Fundamento: La respiración lenta activa el nervio vago y reduce el cortisol materno en el entorno intrauterino.',
+            sciEn: 'Science: Slow breathing activates the vagus nerve and lowers maternal cortisol in the intrauterine environment.'
+          },
+          {
+            code: 'Tarjeta 1.2 · Muestra Gratuita',
+            titleEs: 'Nutrición Consciente con Intención',
+            titleEn: 'Mindful Nutrition with Intention',
+            actionEs: 'Durante tus primeros tres bocados del desayuno, haz una pausa sin pantallas y nombra en voz suave cómo ese alimento nutre a ambos.',
+            actionEn: 'During your first three bites of breakfast, pause without screens and softly name how this nourishment feeds you both.',
+            sciEs: 'Fundamento: La atención plena fortalece la interocepción materna y la mentalización prenatal temprana.',
+            sciEn: 'Science: Mindful attention strengthens maternal interoception and early prenatal mentalization.'
+          }
+        ],
+        lockedTitlesEs: ['Tarjeta 1.4 · Mapa de Calma Sensorial', 'Tarjeta 1.5 · Ritual de Cierre del Día', 'Tarjeta 1.6 · Afirmación Bilingüe'],
+        lockedTitlesEn: ['Card 1.4 · Sensory Calm Map', 'Card 1.5 · End-of-Day Ritual', 'Card 1.6 · Bilingual Affirmation']
+      },
+      {
+        id: 2,
+        pillEs: 'Etapa 2 · Sem 14–27', pillEn: 'Stage 2 · Wk 14–27',
+        titleEs: 'Etapa 2 · Segundo Trimestre de Gestación (Semanas 14 a 27)',
+        titleEn: 'Stage 2 · Second Trimester of Pregnancy (Weeks 14 to 27)',
+        focusEs: 'Conexión táctil y auditiva temprana: voz materna, caricia receptiva y melodía semilla.',
+        focusEn: 'Early tactile and auditory connection: maternal voice, responsive touch, and seed lullaby.',
+        freeCards: [
+          {
+            code: 'Tarjeta 2.1 · Muestra Gratuita',
+            titleEs: 'La Voz que Arrulla y Nombra',
+            titleEn: 'The Voice That Soothes & Names',
+            actionEs: 'Al ducharte o aplicar crema en tu vientre, narra con tono cálido lo que haces en español e inglés ("Aquí está mamá / Mommy is right here").',
+            actionEn: 'While showering or applying lotion to your belly, warmly narrate what you are doing in Spanish and English ("Aquí está mamá / Mommy is right here").',
+            sciEs: 'Fundamento: A partir de la semana 18–20 el sistema auditivo fetal percibe la prosodia y frecuencia grave de la voz materna.',
+            sciEn: 'Science: From weeks 18–20, the fetal auditory system perceives maternal voice prosody and low frequencies.'
+          },
+          {
+            code: 'Tarjeta 2.2 · Muestra Gratuita',
+            titleEs: 'Caricia Receptiva (Primer Diálogo)',
+            titleEn: 'Responsive Caress (First Dialogue)',
+            actionEs: 'Cuando sientas un movimiento, presiona suavemente ese punto durante 3 segundos y espera en silencio su respuesta táctil.',
+            actionEn: 'When you feel a movement, gently press that spot for 3 seconds and wait quietly for a tactile response.',
+            sciEs: 'Fundamento: Inicia el circuito temprano de turnos interactivos ("Serve & Return") antes del nacimiento.',
+            sciEn: 'Science: Initiates early interactive turn-taking ("Serve & Return") pathways prior to birth.'
+          }
+        ],
+        lockedTitlesEs: ['Tarjeta 2.4 · Cuento Corto Bilingüe', 'Tarjeta 2.5 · Diálogo Sonoro', 'Tarjeta 2.6 · Pausa de Gratitud'],
+        lockedTitlesEn: ['Card 2.4 · Short Bilingual Story', 'Card 2.5 · Soundscape Dialogue', 'Card 2.6 · Gratitude Pause']
+      },
+      {
+        id: 3,
+        pillEs: 'Etapa 3 · Sem 28–40', pillEn: 'Stage 3 · Wk 28–40',
+        titleEs: 'Etapa 3 · Tercer Trimestre de Gestación (Semanas 28 a 40)',
+        titleEn: 'Stage 3 · Third Trimester of Pregnancy (Weeks 28 to 40)',
+        focusEs: 'Ritmos de vigilia y descanso, prosodia afectiva y preparación emocional rumbo al nacimiento.',
+        focusEn: 'Wake-sleep rhythms, affectionate prosody, and shared emotional preparation for birth.',
+        freeCards: [
+          {
+            code: 'Tarjeta 3.1 · Muestra Gratuita',
+            titleEs: 'Ancla Sonora para el Nacimiento',
+            titleEn: 'Sound Anchor for Birth',
+            actionEs: 'Tararea una misma melodía corta cada noche antes de dormir para que sea un refugio familiar al nacer.',
+            actionEn: 'Hum the same short lullaby every night before sleep so it becomes a familiar haven after birth.',
+            sciEs: 'Fundamento: Los recién nacidos reconocen melodías escuchadas en el último trimestre y reducen su frecuencia cardíaca al oírlas.',
+            sciEn: 'Science: Newborns recognize melodies heard in the third trimester and show lower heart rates upon hearing them.'
+          },
+          {
+            code: 'Tarjeta 3.2 · Muestra Gratuita',
+            titleEs: 'Puente de Bienvenida Bilingüe',
+            titleEn: 'Bilingual Welcome Bridge',
+            actionEs: 'Dedica 3 minutos a contarle cómo será su habitación o el primer abrazo en tus brazos, alternando frases dulces en español e inglés.',
+            actionEn: 'Spend 3 minutes describing their nursery or first cuddle in your arms, alternating sweet phrases in Spanish and English.',
+            sciEs: 'Fundamento: La memoria fetal procesa patrones rítmicos de ambas lenguas desde las últimas semanas de gestación.',
+            sciEn: 'Science: Fetal memory processes rhythmic patterns of both languages during the final weeks of gestation.'
+          }
+        ],
+        lockedTitlesEs: ['Tarjeta 3.4 · Lectura Rítmica Bilingüe', 'Tarjeta 3.5 · Visualización de Encuentro', 'Tarjeta 3.6 · Carta al Recién Nacido'],
+        lockedTitlesEn: ['Card 3.4 · Rhythmic Bilingual Reading', 'Card 3.5 · First-Meeting Visualization', 'Card 3.6 · Letter to the Newborn']
+      },
+      {
+        id: 4,
+        pillEs: 'Etapa 4 · 0–3 Meses', pillEn: 'Stage 4 · 0–3 Mos',
+        titleEs: 'Etapa 4 · De 0 a 3 Meses (Recién Nacido y Cuarto Trimestre)',
+        titleEn: 'Stage 4 · 0 to 3 Months (Newborn & Fourth Trimester)',
+        focusEs: 'Corregulación física, contacto piel con piel, mirada a distancia de abrazo y primeros gorjeos.',
+        focusEn: 'Physical co-regulation, skin-to-skin contact, cuddle-distance gaze, and early cooing.',
+        freeCards: [
+          {
+            code: 'Tarjeta 4.1 · Muestra Gratuita',
+            titleEs: 'Mirada a Distancia de Abrazo (20–30 cm)',
+            titleEn: 'Cuddle-Distance Gaze (8–12 in)',
+            actionEs: 'Durante la toma o después de eructar, acerca tu rostro a 25 cm y espera a que sus ojos enfoquen los tuyos con una sonrisa tranquila.',
+            actionEn: 'During feeding or after burping, bring your face 10 inches away and wait for their eyes to lock onto yours with a calm smile.',
+            sciEs: 'Fundamento: Es la distancia focal exacta del recién nacido y activa las neuronas espejo y la oxitocina.',
+            sciEn: 'Science: Matches the newborn’s exact focal distance and activates mirror neurons and oxytocin.'
+          },
+          {
+            code: 'Tarjeta 4.2 · Muestra Gratuita',
+            titleEs: 'Narración del Cambio de Pañal',
+            titleEn: 'Diaper-Change Narration',
+            actionEs: 'Antes de tocarlo, pídele permiso con voz dulce y narra paso a paso ("Vamos a limpiar / Let’s get clean and cozy").',
+            actionEn: 'Before touching, ask permission in a warm voice and narrate step by step ("Vamos a limpiar / Let’s get clean and cozy").',
+            sciEs: 'Fundamento: El baño de lenguaje receptivo construye millones de sinapsis auditivas y sentido de agencia.',
+            sciEn: 'Science: Responsive language bathing builds millions of auditory synapses and early sense of agency.'
+          }
+        ],
+        lockedTitlesEs: ['Tarjeta 4.4 · Eco Vocal (Serve & Return)', 'Tarjeta 4.5 · Masaje Suave Post-Baño', 'Tarjeta 4.6 · Canción de Transición'],
+        lockedTitlesEn: ['Card 4.4 · Vocal Echo (Serve & Return)', 'Card 4.5 · Gentle Post-Bath Massage', 'Card 4.6 · Sleep-Transition Song']
+      },
+      {
+        id: 5,
+        pillEs: 'Etapa 5 · 4–6 Meses', pillEn: 'Stage 5 · 4–6 Mos',
+        titleEs: 'Etapa 5 · De 4 a 6 Meses (Exploración Sensorial y Balbuceo)',
+        titleEn: 'Stage 5 · 4 to 6 Months (Sensory Exploration & Babbling)',
+        focusEs: 'Coordinación mano-ojo, exploración sensorial segura, turnos de balbuceo y juego rítmico bilingüe.',
+        focusEn: 'Hand-eye coordination, safe sensory exploration, babbling turns, and bilingual rhythmic play.',
+        freeCards: [
+          {
+            code: 'Tarjeta 5.1 · Muestra Gratuita',
+            titleEs: 'Juego del Espejo ("¿Quién está ahí?")',
+            titleEn: 'Mirror Play ("Who’s That?")',
+            actionEs: 'Siéntate con tu bebé frente a un espejo, toca suavemente su nariz y di su nombre en español e inglés ("Look, it’s [Nombre]!").',
+            actionEn: 'Sit with your baby in front of a mirror, gently tap their nose, and say their name in Spanish and English ("Look, it’s [Name]!").',
+            sciEs: 'Fundamento: Estimula la atención social, el seguimiento visual y las bases del autoconcepto.',
+            sciEn: 'Science: Stimulates social attention, visual tracking, and the foundations of self-concept.'
+          },
+          {
+            code: 'Tarjeta 5.2 · Muestra Gratuita',
+            titleEs: 'Canasta de Tres Texturas Seguras',
+            titleEn: 'Three-Texture Safe Basket',
+            actionEs: 'Ofrécele una cuchara de madera, un pañuelo de algodón y un aro de silicón para que los explore con manos y boca.',
+            actionEn: 'Offer a wooden spoon, a cotton cloth, and a silicone ring to explore with hands and mouth.',
+            sciEs: 'Fundamento: La exploración táctil-oral integra información multisensorial y motricidad fina.',
+            sciEn: 'Science: Tactile-oral exploration integrates multisensory input and fine motor control.'
+          }
+        ],
+        lockedTitlesEs: ['Tarjeta 5.4 · Escondite Suave (Peek-a-boo)', 'Tarjeta 5.5 · Turnos de Balbuceo', 'Tarjeta 5.6 · Boca Abajo Acompañado'],
+        lockedTitlesEn: ['Card 5.4 · Gentle Peek-a-boo', 'Card 5.5 · Babbling Turns', 'Card 5.6 · Supported Tummy Time']
+      },
+      {
+        id: 6,
+        pillEs: 'Etapa 6 · 7–9 Meses', pillEn: 'Stage 6 · 7–9 Mos',
+        titleEs: 'Etapa 6 · De 7 a 9 Meses (Base Segura y Permanencia del Objeto)',
+        titleEn: 'Stage 6 · 7 to 9 Months (Secure Base & Object Permanence)',
+        focusEs: 'Base segura para explorar, permanencia del objeto, atención conjunta y juego bilingüe de manos.',
+        focusEn: 'Secure base for exploration, object permanence, joint attention, and bilingual fingerplay.',
+        freeCards: [
+          {
+            code: 'Tarjeta 6.1 · Muestra Gratuita',
+            titleEs: 'Tesoro Escondido Bajo la Tela',
+            titleEn: 'Hidden Treasure Under Cloth',
+            actionEs: 'Cubre parcialmente su juguete favorito con un pañuelo ligero y pregunta "¿Dónde está? / Where is it?" animándolo a descubrirlo.',
+            actionEn: 'Partially cover their favorite toy with a light cloth and ask "¿Dónde está? / Where is it?" encouraging them to uncover it.',
+            sciEs: 'Fundamento: Consolida la permanencia del objeto y alivia la ansiedad de separación.',
+            sciEn: 'Science: Consolidates object permanence and eases separation anxiety.'
+          },
+          {
+            code: 'Tarjeta 6.2 · Muestra Gratuita',
+            titleEs: 'Recarga Emocional en Brazos',
+            titleEn: 'Emotional Refueling in Arms',
+            actionEs: 'Cuando gatee o explore y voltee a mirarte, respóndele con una sonrisa abierta y palabras de aliento antes de que siga explorando.',
+            actionEn: 'When they crawl or explore and glance back at you, respond with an open smile and encouraging words before they continue.',
+            sciEs: 'Fundamento: El círculo de seguridad (Bowlby/Ainsworth) fortalece la confianza exploratoria.',
+            sciEn: 'Science: The Circle of Security (Bowlby/Ainsworth) strengthens exploratory confidence.'
+          }
+        ],
+        lockedTitlesEs: ['Tarjeta 6.4 · Causa y Efecto Cotidiano', 'Tarjeta 6.5 · Nombrar Emociones', 'Tarjeta 6.6 · Despedidas con Retorno'],
+        lockedTitlesEn: ['Card 6.4 · Everyday Cause & Effect', 'Card 6.5 · Naming Emotions', 'Card 6.6 · Goodbyes with Return']
+      },
+      {
+        id: 7,
+        pillEs: 'Etapa 7 · 10–12 Meses', pillEn: 'Stage 7 · 10–12 Mos',
+        titleEs: 'Etapa 7 · De 10 a 12 Meses (Atención Conjunta y Primeras Palabras)',
+        titleEn: 'Stage 7 · 10 to 12 Months (Joint Attention & First Words)',
+        focusEs: 'Gesto de señalar proto-declarativo, pinza fina, referencia social y lenguaje bilingüe vivo.',
+        focusEn: 'Proto-declarative pointing, pincer grasp, social referencing, and living bilingual language.',
+        freeCards: [
+          {
+            code: 'Tarjeta 7.1 · Muestra Gratuita',
+            titleEs: 'Puente de Señalar y Nombrar',
+            titleEn: 'Point-and-Name Bridge',
+            actionEs: 'Cada vez que tu bebé señale un objeto, míralo primero a él, luego al objeto y nómbralo con entusiasmo en ambos idiomas.',
+            actionEn: 'Whenever your baby points at an object, look at them first, then at the object, and enthusiastically name it in both languages.',
+            sciEs: 'Fundamento: La atención conjunta es el predictor más sólido del desarrollo del vocabulario.',
+            sciEn: 'Science: Joint attention is the strongest predictor of vocabulary development.'
+          },
+          {
+            code: 'Tarjeta 7.2 · Muestra Gratuita',
+            titleEs: 'Pinza Fina en la Hora de Comer',
+            titleEn: 'Pincer Grasp at Mealtime',
+            actionEs: 'Coloca 3 trocitos suaves de fruta sobre su charola para que los tome usando pulgar e índice mientras cuentas "one, two, three".',
+            actionEn: 'Place 3 soft fruit pieces on their tray to pick up using thumb and index finger while counting "one, two, three".',
+            sciEs: 'Fundamento: Refina la oposición pulgar-índice y la coordinación visomotora.',
+            sciEn: 'Science: Refines thumb-index opposition and visuomotor coordination.'
+          }
+        ],
+        lockedTitlesEs: ['Tarjeta 7.4 · Faro de Confianza Social', 'Tarjeta 7.5 · Libro de Fotos Reales', 'Tarjeta 7.6 · Primeras Palabras en Rutina'],
+        lockedTitlesEn: ['Card 7.4 · Social Confidence Beacon', 'Card 7.5 · Real-Photo Book', 'Card 7.6 · First Words in Routine']
+      },
+      {
+        id: 8,
+        pillEs: 'Etapa 8 · 13–15 Meses', pillEn: 'Stage 8 · 13–15 Mos',
+        titleEs: 'Etapa 8 · De 13 a 15 Meses (Primeros Pasos y Autonomía Guiada)',
+        titleEn: 'Stage 8 · 13 to 15 Months (First Steps & Guided Autonomy)',
+        focusEs: 'Puerto seguro tras los primeros pasos, elecciones acotadas, esquema corporal y expansión verbal.',
+        focusEn: 'Safe harbor after first steps, bounded choices, body schema, and language expansion.',
+        freeCards: [
+          {
+            code: 'Tarjeta 8.1 · Muestra Gratuita',
+            titleEs: 'Dos Elecciones Reales al Vestirse',
+            titleEn: 'Two Real Choices While Dressing',
+            actionEs: 'Muéstrale dos opciones aprobadas por ti ("¿Calcetines azules o blancos? / Blue or white socks?") y celebra su decisión.',
+            actionEn: 'Show two parent-approved options ("¿Calcetines azules o blancos? / Blue or white socks?") and celebrate their choice.',
+            sciEs: 'Fundamento: Fomenta la autonomía saludable y reduce luchas de poder en la etapa de marcha.',
+            sciEn: 'Science: Fosters healthy autonomy and reduces power struggles during the toddler transition.'
+          },
+          {
+            code: 'Tarjeta 8.2 · Muestra Gratuita',
+            titleEs: 'Esquema Corporal al Secarlo',
+            titleEn: 'Body Schema While Drying Off',
+            actionEs: 'Al envolverlo en la toalla después del baño, nombra y toca suavemente pies, rodillas, pancita y nariz en español e inglés.',
+            actionEn: 'While wrapping them in a towel after bath, gently touch and name feet, knees, tummy, and nose in Spanish and English.',
+            sciEs: 'Fundamento: Integra la propiocepción corporal con el vocabulario bilingüe funcional.',
+            sciEn: 'Science: Integrates body proprioception with functional bilingual vocabulary.'
+          }
+        ],
+        lockedTitlesEs: ['Tarjeta 8.4 · Expandir Palabra a Frase', 'Tarjeta 8.5 · Guardar Juntos', 'Tarjeta 8.6 · Contención ante Frustración'],
+        lockedTitlesEn: ['Card 8.4 · Expand Word to Phrase', 'Card 8.5 · Tidy Up Together', 'Card 8.6 · Frustration Co-Regulation']
+      },
+      {
+        id: 9,
+        pillEs: 'Etapa 9 · 16–18 Meses', pillEn: 'Stage 9 · 16–18 Mos',
+        titleEs: 'Etapa 9 · De 16 a 18 Meses (Juego Simbólico y Lenguaje Emocional)',
+        titleEn: 'Stage 9 · 16 to 18 Months (Symbolic Play & Emotional Language)',
+        focusEs: 'Juego simbólico ("como si"), autorreconocimiento en el espejo, alfabetización emocional y gratitud.',
+        focusEn: 'Pretend play, mirror self-recognition, emotional literacy, and early gratitude.',
+        freeCards: [
+          {
+            code: 'Tarjeta 9.1 · Muestra Gratuita',
+            titleEs: 'Cuidar "Como Si" al Muñeco',
+            titleEn: 'Pretend Care for a Plush Toy',
+            actionEs: 'Invítalo a darle agua de una tacita vacía o arropar a su peluche favorito ("El osito tiene sueño / Teddy is sleepy").',
+            actionEn: 'Invite them to offer water from an empty cup or tuck in their favorite plush toy ("El osito tiene sueño / Teddy is sleepy").',
+            sciEs: 'Fundamento: El juego simbólico marca el salto hacia el pensamiento representacional y la empatía.',
+            sciEn: 'Science: Symbolic play marks the leap into representational thought and empathy.'
+          },
+          {
+            code: 'Tarjeta 9.2 · Muestra Gratuita',
+            titleEs: 'Nombrar la Emoción en Tiempo Real',
+            titleEn: 'Naming Emotions in Real Time',
+            actionEs: 'Valida con palabras breves lo que siente ("Veo que estás enojado porque se cayó la torre / I see you feel frustrated").',
+            actionEn: 'Validate what they feel in brief words ("Veo que estás enojado / I see you feel frustrated").',
+            sciEs: 'Fundamento: "Nombrar para domar" conecta la corteza prefrontal con la amígdala emocional.',
+            sciEn: 'Science: "Name it to tame it" connects the prefrontal cortex with the emotional amygdala.'
+          }
+        ],
+        lockedTitlesEs: ['Tarjeta 9.4 · Espejo de Identidad', 'Tarjeta 9.5 · Ritual de Gratitud Nocturno', 'Tarjeta 9.6 · Clasificar por Color'],
+        lockedTitlesEn: ['Card 9.4 · Identity Mirror', 'Card 9.5 · Bedtime Gratitude Ritual', 'Card 9.6 · Sorting by Color']
+      },
+      {
+        id: 10,
+        pillEs: 'Etapa 10 · 19–21 Meses', pillEn: 'Stage 10 · 19–21 Mos',
+        titleEs: 'Etapa 10 · De 19 a 21 Meses (Frases de Dos Palabras y Empatía)',
+        titleEn: 'Stage 10 · 19 to 21 Months (Two-Word Phrases & Empathy)',
+        focusEs: 'Combinación de dos palabras, cognición espacial, memoria de trabajo en dos pasos y empatía.',
+        focusEn: 'Two-word combinations, spatial cognition, two-step working memory, and active empathy.',
+        freeCards: [
+          {
+            code: 'Tarjeta 10.1 · Muestra Gratuita',
+            titleEs: 'Unir Dos Palabras ("Más leche / More milk")',
+            titleEn: 'Combining Two Words ("Más leche / More milk")',
+            actionEs: 'Cuando diga una palabra suelta como "agua", modélala suavemente uniendo dos: "Más agua, por favor / More water, please".',
+            actionEn: 'When they say a single word like "water", gently model two words together: "Más agua / More water, please".',
+            sciEs: 'Fundamento: El andamiaje lingüístico acelera la explosión sintáctica bilingüe.',
+            sciEn: 'Science: Linguistic scaffolding accelerates the bilingual syntactic explosion.'
+          },
+          {
+            code: 'Tarjeta 10.2 · Muestra Gratuita',
+            titleEs: 'Arriba y Abajo en Movimiento',
+            titleEn: 'Up and Down in Motion',
+            actionEs: 'Al guardar juguetes o subir un escalón, juega con los opuestos espaciales: "Arriba / Up" y "Abajo / Down".',
+            actionEn: 'While putting toys away or stepping up, play with spatial opposites: "Arriba / Up" and "Abajo / Down".',
+            sciEs: 'Fundamento: Construye conceptos pre-matemáticos espaciales mediante experiencia corpórea.',
+            sciEn: 'Science: Builds spatial pre-math concepts through embodied experience.'
+          }
+        ],
+        lockedTitlesEs: ['Tarjeta 10.4 · Reto de Dos Pasos', 'Tarjeta 10.5 · Conversación sobre su Día', 'Tarjeta 10.6 · Juego de Roles'],
+        lockedTitlesEn: ['Card 10.4 · Two-Step Challenge', 'Card 10.5 · Talking About Their Day', 'Card 10.6 · Everyday Role-Play']
+      },
+      {
+        id: 11,
+        pillEs: 'Etapa 11 · 22–24 Meses', pillEn: 'Stage 11 · 22–24 Mos',
+        titleEs: 'Etapa 11 · De 22 a 24 Meses (Cierre de los Primeros 1,000 Días)',
+        titleEn: 'Stage 11 · 22 to 24 Months (Closing the First 1,000 Days)',
+        focusEs: 'Frases de tres palabras, correspondencia numérica, juego cooperativo por turnos y autorregulación.',
+        focusEn: 'Three-word sentences, number correspondence, cooperative turn-taking, and self-regulation.',
+        freeCards: [
+          {
+            code: 'Tarjeta 11.1 · Muestra Gratuita',
+            titleEs: 'Contar del 1 al 3 con Correspondencia',
+            titleEn: 'Counting 1 to 3 with Correspondence',
+            actionEs: 'Toca un bloque o fresa a la vez mientras cuentan juntos: "Uno, dos, tres / One, two, three".',
+            actionEn: 'Touch one block or strawberry at a time as you count together: "Uno, dos, tres / One, two, three".',
+            sciEs: 'Fundamento: Desarrolla la correspondencia uno a uno (base del sentido numérico).',
+            sciEn: 'Science: Develops one-to-one correspondence (foundation of number sense).'
+          },
+          {
+            code: 'Tarjeta 11.2 · Muestra Gratuita',
+            titleEs: 'Respiración de la Flor y la Vela',
+            titleEn: 'Flower & Candle Breathing',
+            actionEs: 'Jueguen a oler una flor imaginaria (inhalar) y soplar suavemente una velita (exhalar) antes de dormir.',
+            actionEn: 'Pretend to smell an imaginary flower (inhale) and gently blow out a candle (exhale) before bedtime.',
+            sciEs: 'Fundamento: Primera herramienta lúdica de autorregulación emocional consciente.',
+            sciEn: 'Science: First playful tool for conscious emotional self-regulation.'
+          }
+        ],
+        lockedTitlesEs: ['Tarjeta 11.4 · Pequeñas Historias de 3 Palabras', 'Tarjeta 11.5 · Álbum de 1,000 Días', 'Tarjeta 11.6 · Celebración de Cierre'],
+        lockedTitlesEn: ['Card 11.4 · 3-Word Mini Stories', 'Card 11.5 · 1,000-Day Album', 'Card 11.6 · Closing Celebration']
+      }
+    ];
+
+    let currentStageId = 4;
+
+    function renderApp() {
+      const pillsContainer = document.getElementById('stage-pills');
+      pillsContainer.innerHTML = '';
+      appStages.forEach(st => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'stage-pill' + (st.id === currentStageId ? ' active' : '');
+        btn.innerHTML = `<span class="es">${st.pillEs}</span><span class="en">${st.pillEn}</span>`;
+        btn.onclick = () => { currentStageId = st.id; renderApp(); };
+        pillsContainer.appendChild(btn);
+      });
+
+      const st = appStages.find(x => x.id === currentStageId);
+      const view = document.getElementById('active-stage-view');
+
+      let freeHtml = st.freeCards.map(c => `
+        <div class="strategy-card card-free">
+          <div>
+            <span class="card-tag tag-free">✓ ${c.code}</span>
+            <h4><span class="es">${c.titleEs}</span><span class="en">${c.titleEn}</span></h4>
+            <p class="strategy-step"><span class="es">${c.actionEs}</span><span class="en">${c.actionEn}</span></p>
+          </div>
+          <div class="science-note"><span class="es">${c.sciEs}</span><span class="en">${c.sciEn}</span></div>
+        </div>
+      `).join('');
+
+      let lockedHtml = `
+        <div class="strategy-card card-locked">
+          <div>
+            <span class="card-tag tag-pro"><span class="es">🔒 Acceso Completo · +4 Tarjetas</span><span class="en">🔒 Full Access · +4 Cards</span></span>
+            <h4><span class="es">${st.lockedTitlesEs[0]}</span><span class="en">${st.lockedTitlesEn[0]}</span></h4>
+            <div class="blurred-preview">
+              Paso práctico de 3 minutos integrado a tu rutina diaria con guía bilingüe, variantes por temperamento y respaldo de Harvard Center on the Developing Child...
+            </div>
+          </div>
+          <div class="lock-overlay-box">
+            <p><strong class="es">Incluye también:</strong><strong class="en">Also includes:</strong> <span class="es">${st.lockedTitlesEs[1]} y ${st.lockedTitlesEs[2]}</span><span class="en">${st.lockedTitlesEn[1]} & ${st.lockedTitlesEn[2]}</span></p>
+            <button type="button" class="btn-unlock" onclick="openModal('Membresía Completa - ' + '${st.pillEs}')"><span class="es">Desbloquear las 66 Tarjetas</span><span class="en">Unlock All 66 Cards</span></button>
+          </div>
+        </div>
+      `;
+
+      view.innerHTML = `
+        <div class="app-stage-header">
+          <div>
+            <span class="badge" style="margin-bottom:6px;"><span class="es">Regla 3x1 · 3 Minutos Diarios</span><span class="en">3x1 Rule · 3 Minutes Daily</span></span>
+            <h3><span class="es">${st.titleEs}</span><span class="en">${st.titleEn}</span></h3>
+            <p class="app-stage-focus"><span class="es">${st.focusEs}</span><span class="en">${st.focusEn}</span></p>
+          </div>
+        </div>
+        <div class="cards-deck">
+          ${freeHtml}
+          ${lockedHtml}
+        </div>
+      `;
+    }
+
+    function setLang(lang) {
+      document.body.className = 'lang-' + lang;
+      document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    }
+
+    function openModal(planName) {
+      document.getElementById('inq-plan').value = planName;
+      document.getElementById('inquiry-modal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('inquiry-modal').classList.remove('open');
+    }
+
+    function sendInquiry(e) {
+      e.preventDefault();
+      const name = document.getElementById('inq-name').value;
+      const stage = document.getElementById('inq-stage').value;
+      const plan = document.getElementById('inq-plan').value;
+      const subject = encodeURIComponent(`1000 Days of Wonder · ${plan} (${name})`);
+      const body = encodeURIComponent(`Hola Maricarmen,
+
+Soy ${name}. Me interesa: ${plan}.
+Etapa actual: ${stage}.
+
+Me encantaría recibir más información.
+
+Saludos.`);
+      window.location.href = `mailto:maricarmen.mariabonita@gmail.com?subject=${subject}&body=${body}`;
+      closeModal();
+    }
+
+    function downloadVCard() {
+      const vcard = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'FN:Maricarmen - 1000 Days of Wonder',
+        'N:Martínez;Maricarmen;;;',
+        'ORG:1000 Days of Wonder',
+        'TITLE:Fundadora y Directora Académica',
+        'EMAIL;TYPE=INTERNET:maricarmen.mariabonita@gmail.com',
+        'NOTE:Programa Educativo Bilingüe para los primeros 1,000 días de vida (Regla 3x1).',
+        'END:VCARD'
+      ].join('
+');
+      const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Maricarmen_1000_Days_of_Wonder.vcf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    renderApp();
+  </script>
+</body>
+</html>
